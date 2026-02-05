@@ -26,6 +26,16 @@ class MainActivity : AppCompatActivity() {
         clickMeButton.setOnClickListener {
             val name = nameEditText.text.toString().trim()
 
+
+            if (name.isEmpty()) {
+                // Show error message if no name entered
+                Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show()
+            } else {
+                // Display greeting if name is entered
+                displayTextView.text = "Hello, $name"
+            }
+        }
+
             // Validate: Check if name is empty
             if (name.isEmpty()) {
                 // Show error message if no name entered
