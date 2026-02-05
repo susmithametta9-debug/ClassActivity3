@@ -24,22 +24,16 @@ class MainActivity : AppCompatActivity() {
         clickMeButton = findViewById(R.id.clickMeButton)
 
         clickMeButton.setOnClickListener {
+            // Get the text from the input field
             val name = nameEditText.text.toString().trim()
 
-
+            // Check if the name is empty
             if (name.isEmpty()) {
-                // Show error message if no name entered
+                // 1. Show error message
                 Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show()
-            } else {
-                // Display greeting if name is entered
-                displayTextView.text = "Hello, $name"
-            }
-        }
 
-            // Validate: Check if name is empty
-            if (name.isEmpty()) {
-                // Show error message if no name entered
-                Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show()
+                // 2. Clear the old greeting so it doesn't stay on the screen
+                displayTextView.text = ""
             } else {
                 // Display greeting if name is entered
                 displayTextView.text = "Hello, $name"
